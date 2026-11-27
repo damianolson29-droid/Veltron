@@ -855,14 +855,7 @@ document.addEventListener("DOMContentLoaded", () => {
             result?.withdrawal_id ||
             result?.reference;
 
-      const savedTransaction = withdrawalId
-        ? transactions.find(item => item.id === withdrawalId)
-        : null;
-
-      if (withdrawalId && !savedTransaction) {
-        
-        return;
-      }
+      
 
       withdrawForm.reset();
 
