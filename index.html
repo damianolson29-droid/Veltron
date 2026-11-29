@@ -11,25 +11,36 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" href="ICON.JPG">
 
- <!-- Smartsupp Live Chat -->
-  <script>
-    var _smartsupp = _smartsupp || {};
-    _smartsupp.key = '49b2d513cde144d9698cb56fcba823a69739094c';
+<!-- Smartsupp Live Chat -->
+<script>
+  var _smartsupp = window._smartsupp || {};
+  window._smartsupp = _smartsupp;
 
-    window.smartsupp || (function(d) {
-      var s, c, o = smartsupp = function() {
-        o._.push(arguments);
-      };
-      o._ = [];
-      s = d.getElementsByTagName('script')[0];
-      c = d.createElement('script');
-      c.type = 'text/javascript';
-      c.charset = 'utf-8';
-      c.async = true;
-      c.src = 'https://www.smartsuppchat.com/loader.js?';
-      s.parentNode.insertBefore(c, s);
-    })(document);
-  </script>
+  _smartsupp.key = '2c4418ca6e4765f6bf8e33d06c4eae56c877e4eb';
+
+  window.smartsupp || (function(d) {
+    var s, c, o = window.smartsupp = function() {
+      o._.push(arguments);
+    };
+
+    o._ = [];
+
+    s = d.getElementsByTagName('script')[0];
+    c = d.createElement('script');
+
+    c.type = 'text/javascript';
+    c.charset = 'utf-8';
+    c.async = true;
+    c.src = 'https://www.smartsuppchat.com/loader.js?';
+
+    s.parentNode.insertBefore(c, s);
+  })(document);
+</script>
+
+</head>
+
+<body>
+
 
 <!-- AUTHENTICATION -->
 <section id="authScreen" class="auth-screen">
