@@ -610,108 +610,129 @@ document.addEventListener("DOMContentLoaded", () => {
   // ILLUSTRATIVE PORTFOLIO CHART
   // ========================================
 
-  function drawPortfolioChart() {
-    const line = byId("chartLine");
-    const area = byId("chartArea");
-    const grid = byId("chartGrid");
+  
+function drawPortfolioChart() {
+  const line = byId("chartLine");
+  const area = byId("chartArea");
+  const grid = byId("chartGrid");
 
-    if (!line || !area || !grid) return;
+  if (!line || !area || !grid) return;
 
-    const values = [
-      82, 79, 81, 76, 78, 70, 73, 65, 58, 51,
-      48, 50, 46, 49, 47, 48, 45, 43, 47, 45,
-      49, 51, 50, 53, 55, 52, 56, 54, 59, 57,
-      62, 58, 64, 60, 67, 63, 69, 65, 71, 66,
-      61, 64, 59, 62, 57, 60, 55, 58, 53, 57,
-      51, 56, 61, 58, 66, 63, 72, 68, 80, 74,
-      87, 83, 94, 98
-    ];
+  const values = [
+    82, 79, 81, 76, 78, 70, 73, 65, 58, 51,
+    48, 50, 46, 49, 47, 48, 45, 43, 47, 45,
+    49, 51, 50, 53, 55, 52, 56, 54, 59, 57,
+    62, 58, 64, 60, 67, 63, 69, 65, 71, 66,
+    61, 64, 59, 62, 57, 60, 55, 58, 53, 57,
+    51, 56, 61, 58, 66, 63, 72, 68, 80, 74,
+    87, 83, 94, 98
+  ];
 
-    const width = 700;
-    const height = 180;
-    const paddingTop = 12;
-    const paddingBottom = 15;
+  const width = 700;
+  const height = 180;
+  const paddingLeft = 6;
+  const paddingRight = 6;
+  const paddingTop = 12;
+  const paddingBottom = 15;
 
-    function renderChart() {
-      const min = Math.min(...values) - 5;
-      const max = Math.max(...values) + 5;
-      const range = max - min || 1;
+  function renderChart() {
+    const min = Math.min(...values) - 5;
+    const max = Math.max(...values) + 5;
+    const range = max - min || 1;
 
-      const points = values.map((value, index) => ({
-        x: (index / (values.length - 1)) * width,
-        y: height - paddingBottom -
-          ((value - min) / range) *
-          (height - paddingTop - paddingBottom)
-      }));
+    const points = values.map((value, index) => ({
+      x:
+        paddingLeft +
+        (index / (values.length - 1)) *
+        (width - paddingLeft - paddingRight),
 
-      let linePath =
-        `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
+      y:
+        height -
+        paddingBottom -
+        ((value - min) / range) *
+        (height - paddingTop - paddingBottom)
+    }));
 
-      for (let i = 0; i < points.length - 1; i++) {
-        const p0 = points[Math.max(0, i - 1)];
-        const p1 = points[i];
-        const p2 = points[i + 1];
-        const p3 = points[Math.min(points.length - 1, i + 2)];
+    let linePath =
+      `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
 
-        const cp1x = p1.x + (p2.x - p0.x) / 6;
-        const cp1y = p1.y + (p2.y - p0.y) / 6;
+    for (let i = 0; i < points.length - 1; i++) {
+      const p0 = points[Math.max(0, i - 1)];
+      const p1 = points[i];
+      const p2 = points[i + 1];
+      const p3 = points[Math.min(points.length - 1, i + 2)];
 
-        const cp2x = p2.x - (p3.x - p1.x) / 6;
-        const cp2y = p2.y - (p3.y - p1.y) / 6;
+      const cp1x = p1.x + (p2.x - p0.x) / 6;
+      const cp1y = p1.y + (p2.y - p0.y) / 6;
 
-        linePath +=
-          ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)},` +
-          ` ${cp2x.toFixed(2)} ${cp2y.toFixed(2)},` +
-          ` ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
-      }
+      const cp2x = p2.x - (p3.x - p1.x) / 6;
+      const cp2y = p2.y - (p3.y - p1.y) / 6;
 
-      line.setAttribute("d", linePath);
-      line.setAttribute("fill", "none");
-      line.setAttribute("stroke", "#20d99a");
-      line.setAttribute("stroke-width", "2.5");
-      line.setAttribute("stroke-linecap", "round");
-      line.setAttribute("stroke-linejoin", "round");
-
-      area.setAttribute(
-        "d",
-        `${linePath} L ${width} ${height} L 0 ${height} Z`
-      );
-
-      area.setAttribute("fill", "url(#chartGradient)");
+      linePath +=
+        ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)},` +
+        ` ${cp2x.toFixed(2)} ${cp2y.toFixed(2)},` +
+        ` ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
     }
 
-    grid.innerHTML = [20, 65, 110, 155].map(y => `
-      <line
-        x1="0"
-        y1="${y}"
-        x2="${width}"
-        y2="${y}"
-        stroke="rgba(255,255,255,0.09)"
-        stroke-dasharray="3 6">
-      </line>
-    `).join("");
+    // Draw the green chart line.
+    line.setAttribute("d", linePath);
+    line.setAttribute("fill", "none");
+    line.setAttribute("stroke", "#20d99a");
+    line.setAttribute("stroke-width", "2.5");
+    line.setAttribute("stroke-linecap", "round");
+    line.setAttribute("stroke-linejoin", "round");
 
-    if (portfolioChartTimer) {
-      clearInterval(portfolioChartTimer);
-    }
+    // Draw the gradient area beneath the line.
+    const firstPoint = points[0];
+    const lastPoint = points[points.length - 1];
+
+    area.setAttribute(
+      "d",
+      `${linePath} L ${lastPoint.x} ${height}` +
+      ` L ${firstPoint.x} ${height} Z`
+    );
+
+    area.setAttribute("fill", "url(#chartGradient)");
+
+  }
+
+  // Draw grid lines inside the chart boundaries.
+  grid.innerHTML = [20, 65, 110, 155].map(y => `
+    <line
+      x1="${paddingLeft}"
+      y1="${y}"
+      x2="${width - paddingRight}"
+      y2="${y}"
+      stroke="rgba(255,255,255,0.09)"
+      stroke-dasharray="3 6">
+    </line>
+  `).join("");
+
+  // Prevent multiple animation intervals.
+  if (portfolioChartTimer) {
+    clearInterval(portfolioChartTimer);
+  }
+
+  renderChart();
+
+  // Continue the illustrative chart animation.
+  portfolioChartTimer = setInterval(() => {
+    const previous = values[values.length - 1];
+    const movement = (Math.random() - 0.5) * 9;
+
+    const next = Math.max(
+      18,
+      Math.min(98, previous + movement)
+    );
+
+    values.push(next);
+    values.shift();
 
     renderChart();
+  }, 2400);
+}
 
-    portfolioChartTimer = setInterval(() => {
-      const previous = values[values.length - 1];
-      const movement = (Math.random() - 0.5) * 9;
 
-      const next = Math.max(
-        18,
-        Math.min(98, previous + movement)
-      );
-
-      values.push(next);
-      values.shift();
-
-      renderChart();
-    }, 2400);
-  }
 
   // ========================================
   // WITHDRAWAL ASSET DISPLAY
